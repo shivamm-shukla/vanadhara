@@ -25,7 +25,7 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
-To change the game, edit `src/game.html` and run `python3 src/build.py`. It writes `index.html`.
+To change the game, edit `src/game.html` and run `python3 src/build.py`. It writes `index.html`. The art lives in `art/`.
 
 ## Visitor counts
 

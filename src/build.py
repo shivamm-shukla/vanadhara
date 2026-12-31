@@ -1,24 +1,36 @@
-"""Puts the art into src/game.html and writes the finished index.html.
+"""Writes the finished index.html from src/game.html.
 
+The art stays in separate files, so the page itself is small enough for
+link previews (X reads at most 2 MB of a page) and browsers can cache the rest.
 Run from anywhere: python3 src/build.py
 """
-import base64
+import hashlib
 import re
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent
-ASSETS = SRC / "assets"
+ROOT = Path(__file__).resolve().parent.parent
+ART = ROOT / "art"
+used = []
 
 
-def embed(match):
-    name = match[1]
-    data = ASSETS / f"{name}.json"
+def address(path):
+    version = hashlib.sha1(path.read_bytes()).hexdigest()[:8]
+    return f"art/{path.name}?v={version}"
+
+
+def link(match):
+    data = ART / f"{match[1]}.json"
     if data.exists():
-        return data.read_text()
-    image = base64.b64encode((ASSETS / f"{name}.webp").read_bytes()).decode()
-    return f"data:image/webp;base64,{image}"
+        used.append(f'<link rel="preload" as="fetch" crossorigin href="{address(data)}">')
+        return f"await (await fetch('{address(data)}')).json()"
+    image = ART / f"{match[1]}.webp"
+    used.append(f'<link rel="preload" as="image" href="{address(image)}">')
+    return address(image)
 
 
-html = re.sub(r"@@(\w+)@@", embed, (SRC / "game.html").read_text())
-(SRC.parent / "index.html").write_text(html)
-print(f"index.html written, {len(html) // 1024} KB")
+html = re.sub(r"@@(\w+)@@", link, (ROOT / "src" / "game.html").read_text())
+html = html.replace("</head>", "\n".join(used) + "\n</head>", 1)
+(ROOT / "index.html").write_text(html)
+size = (ROOT / "index.html").stat().st_size
+assert size < 1_500_000, "index.html is too big for link previews"
+print(f"index.html written, {size // 1024} KB")
