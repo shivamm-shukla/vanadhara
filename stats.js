@@ -2,7 +2,7 @@
    1. Make an account at https://www.goatcounter.com/signup and pick a code.
    2. Put that code between the quotes below and commit.
    3. See the numbers at https://YOURCODE.goatcounter.com */
-const GOATCOUNTER_CODE = '';
+const GOATCOUNTER_CODE = 'believer';
 
 (() => {
   let plays = 0;
