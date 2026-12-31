@@ -11,9 +11,11 @@ Surf a wild jungle river, ride ramps into the air, fly over waterfalls and get a
 | | Phone | Keyboard |
 |---|---|---|
 | Steer | Drag left or right | Left and right arrows |
-| Jump | Swipe up | Up arrow or Space |
+| Go faster | Hold your finger down on the water | Hold left Shift |
+| Jump | Swipe up, harder for higher | Up arrow or Space, hold for higher |
 | Fly higher or lower | Drag up or down in the air | Up and down arrows |
 | Backflip | Tap in the air | Space |
+| Loop | Hold still while gliding | Hold Space while gliding |
 
 ## Run it locally
 
