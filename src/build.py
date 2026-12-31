@@ -23,6 +23,9 @@ def link(match):
     if data.exists():
         used.append(f'<link rel="preload" as="fetch" crossorigin href="{address(data)}">')
         return f"await (await fetch('{address(data)}')).json()"
+    sound = ART / f"{match[1]}.mp3"
+    if sound.exists():
+        return address(sound)
     image = ART / f"{match[1]}.webp"
     used.append(f'<link rel="preload" as="image" href="{address(image)}">')
     return address(image)
