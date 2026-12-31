@@ -1,10 +1,12 @@
-# Vanadhara
+# Vanadhara - free jungle river surfing game
 
 ![Vanadhara](cover.jpg)
 
-Surf a wild jungle river, ride ramps into the air, fly over waterfalls and get away from the crocodiles.
+Vanadhara is a free 3D browser game made with three.js for phones and computers. Surf a wild jungle river, ride ramps into the air, fly over waterfalls and get away from the crocodiles.
 
 **Play:** https://shivamm-shukla.github.io/vanadhara/
+
+[How to play](https://shivamm-shukla.github.io/vanadhara/how-to-play.html)
 
 ## Controls
 
