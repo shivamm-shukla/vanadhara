@@ -680,8 +680,7 @@ function frame(){ren.info.reset();cullAll(S+off);mirror();water.visible=false;re
 /* ---------- sound ---------- */
 let ac,mg,mus,muted=store.get('mute')==='1',wat,nb;const mt=m=>440*pow(2,(m-69)/12);
 let surfG,surfF,sprG,windG,rv;
-function waterBuf(){const n=ac.sampleRate*5|0,x=ac.sampleRate*.6|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c),q=new Float32Array(n+x);let b0=0,b1=0,b2=0,m=0;for(let i=0;i<n+x;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;m+=.0004*((Math.random()*2-1)-m*.02);q[i]=(b0+b1+b2+w*.1848)*.11*(1+m*2.4)}
- for(let k=0;k<300;k++){let i=Math.random()*(n+x)|0;const f=300+Math.random()**2*1700,dc=.010+Math.random()*.035,a=.03+Math.random()**3*.20,L=dc*4*ac.sampleRate|0;for(let j=0;j<L&&i+j<n+x;j++){const t=j/ac.sampleRate;q[i+j]+=Math.sin(2*PI*(f+f*3.2*t)*t)*a*Math.exp(-t/dc)*min(1,j/40)}}
+function waterBuf(){const n=ac.sampleRate*5|0,x=ac.sampleRate*.6|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c),q=new Float32Array(n+x);let b0=0,b1=0,b2=0,m=0;for(let i=0;i<n+x;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;m+=.0004*((Math.random()*2-1)-m*.02);q[i]=(b0+b1+b2+w*.1848)*.11*(1+m*1.1)}
  for(let i=0;i<n;i++)d[i]=i<x?q[i]*(i/x)+q[n+i]*(1-i/x):q[i]}return b}
 function audio(off){if(ac&&!off){ac.resume();return}try{ac=off||new(window.AudioContext||window.webkitAudioContext)}catch{return}
  const G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},F=(t,f,q,to)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;b.connect(to);return b},L=(buf,rate,to)=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0);return s};
@@ -693,9 +692,8 @@ function audio(off){if(ac&&!off){ac.resume();return}try{ac=off||new(window.Audio
  sprG=G(0,mg);L(nb,1,F('bandpass',4300,.45,sprG));
  L(wb,.62,F('lowpass',900,.3,F('highpass',160,.4,G(.055,mg))));
  windG=G(.01,mg);wat=F('bandpass',380,.7,windG);L(nb,.7,wat);{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=.23;g.gain.value=150;o.connect(g);g.connect(wat.frequency);o.start(0)}
- for(const[f,q,v,m]of[[5400,9,.030,17],[3700,14,.014,9.3]]){const g=G(v,mg),a=G(.5,g),o=ac.createOscillator(),k=ac.createGain();L(nb,1,F('bandpass',f,q,a));o.frequency.value=m;k.gain.value=.5;o.connect(k);k.connect(a.gain);o.start(0)}
  acall=ac.currentTime+rnd(7,14)}
-function watSnd(v){if(!surfG)return;const t=ac.currentTime,w=P.air||mode==='over'?0:clamp((v-2)/16);surfG.gain.setTargetAtTime(w*(.085+v*.0022+min(.16,abs(P.vx)*.013)+.05*max(0,sin(time*1.9)*sin(time*.83+1))),t,P.air?.045:.07);surfF.frequency.setTargetAtTime(1500+v*62,t,.1);sprG.gain.setTargetAtTime(w*(.006+v*.0005+abs(P.vx)*.0022),t,.06);windG.gain.setTargetAtTime(P.air?.045+max(0,-P.vy)*.012+(P.glide?.02:0):.01+.11*(P.vk||0),t,.16)}
+function watSnd(v){if(!surfG)return;const t=ac.currentTime,w=P.air||mode==='over'?0:clamp((v-2)/16);surfG.gain.setTargetAtTime(w*(.085+v*.0022+min(.16,abs(P.vx)*.013)+.05*max(0,sin(time*1.9)*sin(time*.83+1))),t,P.air?.045:.07);surfF.frequency.setTargetAtTime(1500+v*62,t,.1);P.bk=max(0,(P.bk||0)-.02);sprG.gain.setTargetAtTime(w*(.008+v*.0005+abs(P.vx)*.0018+P.bk*.10),t,.12);windG.gain.setTargetAtTime(P.air?.045+max(0,-P.vy)*.012+(P.glide?.02:0):.01+.11*(P.vk||0),t,.16)}
 let acall=0;
 /* a far animal: one long cry that rises, then sinks, sometimes two short hoots after it */
 function howl(t,v=.095){const f0=rnd(560,680);for(const[h,a]of[[1,1],[2,.55],[3,.42],[4,.16],[5,.10]]){const o=ac.createOscillator(),g=ac.createGain(),D=rnd(2.6,2.9);o.type='sine';o.frequency.setValueAtTime(f0*h*.82,t);o.frequency.linearRampToValueAtTime(f0*h*1.14,t+.34);o.frequency.exponentialRampToValueAtTime(f0*h*.84,t+D);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.25);g.gain.setValueAtTime(v*a*.9,t+D-.7);g.gain.linearRampToValueAtTime(.0001,t+D);o.connect(g);g.connect(mus);o.start(t);o.stop(t+D+.05)}
@@ -775,7 +773,7 @@ function solids(v,dt){const PY=P.y-GY,win=1+v*dt*.6;
  if(W[world].show.includes('kapok'))for(const g of GIANT){const d=((g.s-S-off)%LEN+LEN*1.5)%LEN-LEN/2;if(abs(d)>win)continue;const h=max(0,PY+1-g.y),sd=sign(g.x),X=g.x+sd*U.uWd.value+(g.k?0:g.l*(.2*h/g.h+.35*sin(h/g.h*.33))),R=g.k?(1.5-.018*h)*g.k:mix(1.02,.42,min(1,h/34)),q=abs(P.x-X)-R;if(q<.15)(S<320?clip(-sd,-.5,'giant'):hitBeam(X));else if(q<.75&&P.air)clip(-sd,-.6,'giant')}
  P.cb=0;const lm=clamp(7.6+U.uWd.value*.75,5.9,8.6);
  if(P.air&&PY>3&&abs(P.x)>lm-.5&&Math.random()<.5)burst(3,P.x+sign(P.x)*1.2,P.y+rnd(0,2),-1);
- if(!P.air&&abs(P.x)>lm-.12){P.slow=max(P.slow,.22);const sd=sign(P.x),m=wd.mud;for(let q=0;q<3;q++)puff(P.x+sd*.6,GY+.15,rnd(-.4,.4),-sd*rnd(0,3),rnd(2,6),rnd(2,7),rnd(.05,.16),rnd(.4,.9),q?foamC():[.20*m[0],.14*m[1],.09*m[2]],13);if((P.bz=(P.bz||0)-dt)<0){P.bz=.25;shake=max(shake,.16);buzz(12);fx.land()}}}
+ if(!P.air&&abs(P.x)>lm-.12){P.slow=max(P.slow,.22);const sd=sign(P.x),m=wd.mud;for(let q=0;q<3;q++)puff(P.x+sd*.6,GY+.15,rnd(-.4,.4),-sd*rnd(0,3),rnd(2,6),rnd(2,7),rnd(.05,.16),rnd(.4,.9),q?foamC():[.20*m[0],.14*m[1],.09*m[2]],13);if((P.bz=(P.bz||0)-dt)<0){P.bz=.25;shake=max(shake,.16);buzz(12);P.bk=.4}}}
 function hitBeam(x=P.x){if(P.inv>0)return;if(P.surge>0||P.shield)return clip(P.x>=x?1:-1,0,'beam');burst(80,P.x,P.y+1,0,2);fx.crack();die({k:'beam',x,s:S})}
 function hit(e,dx,core){if(P.inv>0)return;if(P.surge>0){splash(30,6,e.x,-1);e.dead=1;stat('smash');gain(50);pop('+'+addSeeds(3)+' seeds');shake=.35;fx.land();return}
  if(P.shield){P.shield=0;P.inv=1;e.dead=1;splash(46,7,e.x,-1);fx.hoop();fx.hit();shake=.6;buzz(60);msg('Shield lost',1.2);return}
