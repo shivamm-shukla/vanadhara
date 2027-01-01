@@ -61,6 +61,7 @@ const GOATCOUNTER_CODE = 'believer';
   let rides = 0;
   window.vanaCount = name => {
     if (name === 'share') return count('share / challenged a friend');
+    if (name === 'tap') return count('play / tapped Play while loading');
     rides++;
     count(rides === 1 ? 'play / first ride' : 'play / rode again');
     for (const n of [3, 5, 10]) if (rides === n) count(`play / ${n} rides`);
@@ -69,7 +70,7 @@ const GOATCOUNTER_CODE = 'believer';
   const crash = {
     rock0: 'rock', rock1: 'rock', rock2: 'rock', trunk: 'tree', giant: 'tree', beam: 'overhead log',
     log: 'floating log', logc: 'floating log', tfall: 'falling tree', croc: 'crocodile', capy: 'capybara',
-    snake: 'snake', strider: 'walking giant', flip: 'missed backflip'
+    snake: 'snake', stub: 'tree stump', split: 'island', strider: 'walking giant', flip: 'missed backflip'
   };
   let seconds = 0, was = '', fpsSum = 0, fpsN = 0;
 

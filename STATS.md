@@ -37,3 +37,5 @@ Type the first word in **Filter paths** to see one group.
 | `problem` | Errors on real phones | Fix these first |
 
 GoatCounter also shows country, browser, system and screen size.
+
+`play / tapped Play while loading` means the person pressed Play before the game had finished loading. The ride then starts by itself when it is ready.
