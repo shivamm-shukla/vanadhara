@@ -61,6 +61,8 @@ const GOATCOUNTER_CODE = 'believer';
   let rides = 0;
   window.vanaCount = name => {
     if (name === 'share') return count('share / challenged a friend');
+    if (name === 'pictures-fixed') return count('problem / leaves repaired on this phone');
+    if (name === 'pictures-bad') return count('problem / leaves still missing');
     if (name === 'tap') return count('play / tapped Play while loading');
     rides++;
     count(rides === 1 ? 'play / first ride' : 'play / rode again');
